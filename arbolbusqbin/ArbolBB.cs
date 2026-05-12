@@ -23,5 +23,21 @@ namespace arbolbusqbin {
             }
             return r;
         }
+
+        public void RecorrerInOrden() {
+            RecorrerInOrdenRec(Raiz);
+        }
+        public void RecorrerInOrdenRec(Nodo r) {
+            if (r != null) {
+                RecorrerInOrdenRec(r.Izq);
+                Console.Write(r.Dato + " ");
+                RecorrerInOrdenRec(r.Der);
+            }
+        }
+
+        //TODO: regresa true si el valor esta en el arbol
+        public bool Buscar(int v) {
+            return true;
+        }
     }
 }
