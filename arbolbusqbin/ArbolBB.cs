@@ -37,7 +37,18 @@ namespace arbolbusqbin {
 
         //TODO: regresa true si el valor esta en el arbol
         public bool Buscar(int v) {
-            return true;
+            return BuscarRecursivo(Raiz, v);
+        }
+        private bool BuscarRecursivo(Nodo r, int valor) {
+            if (r == null) {
+                return false;
+            } if (valor==r.Dato) {
+                return true;
+            } else if (valor < r.Dato) {
+                return BuscarRecursivo(r.Izq, valor);
+            } else{
+                return BuscarRecursivo(r.Der, valor);
+            }
         }
     }
 }
